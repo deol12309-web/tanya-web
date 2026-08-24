@@ -1,0 +1,653 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ah.th — AI Video Studio + Beyond All AI</title>
+  <meta name="description" content="ah.th — The most advanced personal AI. 3D Universe, GPT-4o, Real-time Search, All World Knowledge." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
+  <!-- Three.js — 3D Universe -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- PDF.js — Book/PDF Reader -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+  <!-- Marked.js — Markdown rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <!-- Highlight.js — Code syntax highlighting -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- THREE.JS CANVAS — 3D Galaxy Universe -->
+<canvas id="galaxyCanvas"></canvas>
+
+<!-- Stars overlay -->
+<div class="stars" id="starsContainer"></div>
+
+<!-- ============================================================
+     MODALS
+     ============================================================ -->
+
+<!-- SETTINGS -->
+<div class="modal-overlay" id="settingsModal">
+  <div class="modal-box wide-modal">
+    <div class="modal-header">
+      <div class="modal-title">⚙️ ah.th Settings</div>
+      <button class="modal-close" id="closeSettings">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="keyStatusBar" class="key-status-bar"></div>
+      <div class="tabs-row">
+        <button class="tab-btn active" data-tab="keys">🔑 API Keys</button>
+        <button class="tab-btn" data-tab="model">🤖 AI Models</button>
+        <button class="tab-btn" data-tab="voice">🔊 Voice</button>
+        <button class="tab-btn" data-tab="personal">👤 Personal</button>
+        <button class="tab-btn" data-tab="advanced">🔬 Advanced</button>
+      </div>
+
+      <div class="tab-content active" id="tab-keys">
+        <div class="setting-group">
+          <label class="setting-label">🟢 OpenAI API Key <span class="badge-pill">GPT-4o • DALL-E 3 • Whisper • TTS</span></label>
+          <div class="input-with-icon">
+            <input type="password" id="apiKeyInput" class="setting-input" placeholder="sk-proj-..." />
+            <button class="eye-btn" onclick="togglePass('apiKeyInput')">👁️</button>
+          </div>
+          <p class="setting-hint">Sabse important key. <a href="https://platform.openai.com/api-keys" target="_blank" class="link-hint">Get it here →</a></p>
+        </div>
+        <div class="setting-group">
+          <label class="setting-label">🔵 Google Gemini Key <span class="badge-pill">Gemini 1.5 Pro</span></label>
+          <div class="input-with-icon">
+            <input type="password" id="geminiKeyInput" class="setting-input" placeholder="AIza..." />
+            <button class="eye-btn" onclick="togglePass('geminiKeyInput')">👁️</button>
+          </div>
+          <p class="setting-hint"><a href="https://aistudio.google.com/app/apikey" target="_blank" class="link-hint">Get Gemini key →</a></p>
+        </div>
+        <div class="setting-group">
+          <label class="setting-label">🟠 Claude API Key <span class="badge-pill">Claude 3.5 Sonnet</span></label>
+          <div class="input-with-icon">
+            <input type="password" id="claudeKeyInput" class="setting-input" placeholder="sk-ant-..." />
+            <button class="eye-btn" onclick="togglePass('claudeKeyInput')">👁️</button>
+          </div>
+          <p class="setting-hint"><a href="https://console.anthropic.com" target="_blank" class="link-hint">Get Claude key →</a></p>
+        </div>
+        <div class="setting-group">
+          <label class="setting-label">📰 NewsAPI Key <span class="badge-pill">Real-time News</span></label>
+          <div class="input-with-icon">
+            <input type="password" id="newsKeyInput" class="setting-input" placeholder="your-news-api-key" />
+            <button class="eye-btn" onclick="togglePass('newsKeyInput')">👁️</button>
+          </div>
+          <p class="setting-hint"><a href="https://newsapi.org/register" target="_blank" class="link-hint">Free at newsapi.org →</a></p>
+        </div>
+      </div>
+
+      <div class="tab-content" id="tab-model">
+        <div class="setting-group">
+          <label class="setting-label">🤖 Primary AI Provider</label>
+          <select id="providerSelect" class="setting-input">
+            <option value="openai">OpenAI GPT-4o (Best Overall)</option>
+            <option value="gemini">Google Gemini 1.5 Pro</option>
+            <option value="claude">Anthropic Claude 3.5 Sonnet</option>
+          </select>
+        </div>
+        <div class="setting-group">
+          <label class="setting-label">OpenAI Chat Model</label>
+          <select id="modelSelect" class="setting-input">
+            <option value="gpt-4o">GPT-4o (Latest • Vision • Best)</option>
+            <option value="gpt-4o-mini">GPT-4o Mini (Fast)</option>
+            <option value="gpt-4-turbo">GPT-4 Turbo</option>
+            <option value="o1-preview">o1-preview (Deep Reasoning)</option>
+            <option value="o1-mini">o1-mini (Fast Reasoning)</option>
+          </select>
+        </div>
+        <div class="setting-group">
+          <label class="setting-label">🎨 Image Model</label>
+          <select id="imageModelSelect" class="setting-input">
+            <option value="dall-e-3">DALL-E 3 (HD Quality)</option>
+            <option value="dall-e-2">DALL-E 2 (Faster)</option>
+          </select>
+        </div>
+        <div class="setting-group">
+          <label class="setting-label">🌡️ Creativity (Temperature) <span id="tempVal">0.85</span></label>
+          <input type="range" id="tempRange" min="0" max="1" step="0.05" value="0.85" class="setting-range" />
+        </div>
+        <div class="setting-group">
+          <label class="setting-label">📝 Max Response Tokens <span id="maxTokensVal">4096</span></label>
+          <input type="range" id="maxTokens" min="512" max="4096" step="256" value="4096" class="setting-range" />
+        </div>
+      </div>
+
+      <div class="tab-content" id="tab-voice">
+        <div class="setting-group">
+          <label class="setting-label">🔊 Voice Output Engine</label>
+          <select id="ttsEngine" class="setting-input">
+            <option value="openai">OpenAI TTS-HD (Best Quality)</option>
+            <option value="browser">Browser Built-in (No API)</option>
+          </select>
+        </div>
+        <div class="setting-group">
+          <label class="setting-label">🎭 OpenAI Voice Character</label>
+          <select id="openaiVoice" class="setting-input">
+            <option value="nova">Nova ✨ (Female, Warm — Recommended)</option>
+            <option value="shimmer">Shimmer 🌟 (Female, Soft)</option>
+            <option value="alloy">Alloy 🔮 (Neutral, Clear)</option>
+            <option value="echo">Echo 🎵 (Male, Clear)</option>
+            <option value="fable">Fable 📚 (British, Expressive)</option>
+            <option value="onyx">Onyx 💎 (Male, Deep)</option>
+          </select>
+        </div>
+        <div class="setting-group">
+          <label class="setting-label">🎙️ Voice Input (STT)</label>
+          <select id="sttEngine" class="setting-input">
+            <option value="openai">OpenAI Whisper (99 Languages, Best)</option>
+            <option value="browser">Browser Speech API</option>
+          </select>
+        </div>
+        <div class="setting-group">
+          <label class="setting-label">🌐 Voice Input Language</label>
+          <select id="sttLang" class="setting-input">
+            <option value="hi">Hindi (हिंदी)</option>
+            <option value="en">English</option>
+            <option value="auto">Auto-Detect</option>
+            <option value="ur">Urdu (اردو)</option>
+            <option value="pa">Punjabi (ਪੰਜਾਬੀ)</option>
+            <option value="bn">Bengali (বাংলা)</option>
+            <option value="te">Telugu (తెలుగు)</option>
+            <option value="mr">Marathi (मराठी)</option>
+            <option value="ta">Tamil (தமிழ்)</option>
+          </select>
+        </div>
+        <div class="setting-group">
+          <label class="setting-label">⚡ Speech Speed <span id="voiceSpeedVal">1.0x</span></label>
+          <input type="range" id="voiceSpeed" min="0.25" max="4" step="0.05" value="1" class="setting-range" />
+        </div>
+      </div>
+
+      <div class="tab-content" id="tab-personal">
+        <div class="setting-group">
+          <label class="setting-label">👤 Aapka Naam</label>
+          <input type="text" id="userNameInput" class="setting-input" placeholder="Apna naam likhein..." />
+        </div>
+        <div class="setting-group">
+          <label class="setting-label">💬 ah.th Language</label>
+          <select id="langSelect" class="setting-input">
+            <option value="hinglish">Hinglish (Hindi + English Mix)</option>
+            <option value="hindi">Pure Hindi</option>
+            <option value="english">English Only</option>
+          </select>
+        </div>
+        <div class="setting-group">
+          <label class="setting-label">🎨 UI Theme</label>
+          <div class="theme-swatches">
+            <button class="swatch active" data-theme="pink" style="background:linear-gradient(135deg,#ff6eb4,#b06aff)" title="Pink Aurora"></button>
+            <button class="swatch" data-theme="cyan" style="background:linear-gradient(135deg,#00d4ff,#0066ff)" title="Cyan Blue"></button>
+            <button class="swatch" data-theme="emerald" style="background:linear-gradient(135deg,#00d4aa,#00ff88)" title="Emerald"></button>
+            <button class="swatch" data-theme="gold" style="background:linear-gradient(135deg,#ffd700,#ff8c00)" title="Golden"></button>
+            <button class="swatch" data-theme="crimson" style="background:linear-gradient(135deg,#ff4e4e,#ff006a)" title="Crimson"></button>
+            <button class="swatch" data-theme="violet" style="background:linear-gradient(135deg,#8b00ff,#ff00aa)" title="Violet"></button>
+          </div>
+        </div>
+        <div class="setting-group">
+          <label class="setting-label">🌌 3D Background</label>
+          <select id="bgSelect" class="setting-input">
+            <option value="galaxy">Galaxy (Stars + Nebula)</option>
+            <option value="matrix">Matrix (Code Rain)</option>
+            <option value="aurora">Aurora (Northern Lights)</option>
+            <option value="minimal">Minimal (Dark)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="tab-content" id="tab-advanced">
+        <div class="setting-group">
+          <label class="setting-label">🔍 Auto Web Search</label>
+          <select id="autoSearch" class="setting-input">
+            <option value="smart">Smart (ah.th decides when to search)</option>
+            <option value="always">Always Search</option>
+            <option value="never">Never (Use training data only)</option>
+          </select>
+        </div>
+        <div class="setting-group">
+          <label class="setting-label">🧠 Memory Length</label>
+          <select id="memoryLen" class="setting-input">
+            <option value="30">Last 30 messages</option>
+            <option value="50">Last 50 messages</option>
+            <option value="100">Last 100 messages (Full context)</option>
+            <option value="all">All messages (Maximum memory)</option>
+          </select>
+        </div>
+        <div class="setting-group">
+          <label class="setting-label">📡 Streaming Mode</label>
+          <select id="streamMode" class="setting-input">
+            <option value="ws">WebSocket (Real-time, Best)</option>
+            <option value="rest">REST API (Fallback)</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="save-btn" id="saveSettings">💾 Save All Settings</button>
+    </div>
+  </div>
+</div>
+
+<!-- IMAGE MODAL -->
+<div class="modal-overlay" id="imageModal">
+  <div class="modal-box wide-modal">
+    <div class="modal-header">
+      <div class="modal-title">🎨 DALL-E 3 — HD Image Generator</div>
+      <button class="modal-close" id="closeImageModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="setting-group">
+        <label class="setting-label">✍️ Describe your image</label>
+        <textarea id="imagePromptInput" class="setting-input" rows="3" placeholder="Ek magical forest with glowing mushrooms at night, ultra-detailed, 8K..."></textarea>
+      </div>
+      <div class="img-options-row">
+        <div class="setting-group" style="flex:1">
+          <label class="setting-label">📐 Size</label>
+          <select id="imageSizeSelect" class="setting-input">
+            <option value="1024x1024">Square (1024²)</option>
+            <option value="1792x1024">Landscape (1792×1024)</option>
+            <option value="1024x1792">Portrait (1024×1792)</option>
+          </select>
+        </div>
+        <div class="setting-group" style="flex:1">
+          <label class="setting-label">✨ Quality</label>
+          <select id="imageQuality" class="setting-input">
+            <option value="hd">HD (Best)</option>
+            <option value="standard">Standard</option>
+          </select>
+        </div>
+        <div class="setting-group" style="flex:1">
+          <label class="setting-label">🎨 Style</label>
+          <select id="imageStyle" class="setting-input">
+            <option value="vivid">Vivid (Dramatic)</option>
+            <option value="natural">Natural (Photo-real)</option>
+          </select>
+        </div>
+      </div>
+      <button class="save-btn" id="generateImageBtn">🎨 Generate with DALL-E 3</button>
+      <div id="generatedImageContainer" style="display:none;margin-top:16px;text-align:center">
+        <img id="generatedImage" src="" alt="Generated" style="max-width:100%;border-radius:16px;border:2px solid rgba(255,110,180,0.4);cursor:pointer" />
+        <div style="display:flex;gap:10px;margin-top:12px">
+          <a id="downloadImageBtn" download="ah.th-art.png" class="save-btn" style="flex:1;text-align:center;text-decoration:none;display:block">⬇️ Download HD</a>
+          <button id="sendToChatBtn" class="save-btn" style="flex:1;background:linear-gradient(135deg,#00d4aa,#0066ff)">💬 Chat Mein Bhejo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VISION MODAL -->
+<div class="modal-overlay" id="visionModal">
+  <div class="modal-box wide-modal">
+    <div class="modal-header">
+      <div class="modal-title">👁️ Vision AI — Image Analyze</div>
+      <button class="modal-close" id="closeVisionModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="upload-zone" id="uploadZone">
+        <div class="upload-icon">📸</div>
+        <p>Image drop karo ya click karo</p>
+        <p style="font-size:0.75rem;color:var(--muted);margin-top:4px">PNG, JPG, WEBP, GIF supported</p>
+        <input type="file" id="visionFileInput" accept="image/*" style="display:none" />
+      </div>
+      <div id="visionPreview" style="display:none;margin-top:12px;text-align:center">
+        <img id="visionPreviewImg" src="" style="max-width:100%;max-height:250px;border-radius:12px;border:1px solid rgba(255,110,180,0.4)" />
+      </div>
+      <div class="setting-group" style="margin-top:12px">
+        <label class="setting-label">💬 Kya jaanna chahte ho?</label>
+        <textarea id="visionQuestion" class="setting-input" rows="2" placeholder="Is image mein kya hai? Ya koi specific sawaal..."></textarea>
+      </div>
+      <button class="save-btn" id="analyzeImageBtn">👁️ GPT-4o Vision se Analyze Karo</button>
+    </div>
+  </div>
+</div>
+
+<!-- BOOK/PDF READER MODAL -->
+<div class="modal-overlay" id="bookModal">
+  <div class="modal-box wide-modal">
+    <div class="modal-header">
+      <div class="modal-title">📚 Book & PDF Reader</div>
+      <button class="modal-close" id="closeBookModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="upload-zone" id="pdfUploadZone">
+        <div class="upload-icon">📖</div>
+        <p>PDF ya Text file upload karo</p>
+        <p style="font-size:0.75rem;color:var(--muted);margin-top:4px">ah.th poori book padh ke jawab degi</p>
+        <input type="file" id="pdfFileInput" accept=".pdf,.txt,.md" style="display:none" />
+      </div>
+      <div id="pdfInfo" style="display:none;padding:12px;background:rgba(255,110,180,0.08);border-radius:12px;margin-top:12px">
+        <div id="pdfFileName" style="font-weight:700;color:var(--p)"></div>
+        <div id="pdfStats" style="font-size:0.82rem;color:var(--muted);margin-top:4px"></div>
+      </div>
+      <div class="setting-group" style="margin-top:12px">
+        <label class="setting-label">💬 Book ke baare mein kya poochna hai?</label>
+        <textarea id="bookQuestion" class="setting-input" rows="2" placeholder="Is book ka summary batao / Main theme kya hai / Chapter 5 explain karo..."></textarea>
+      </div>
+      <button class="save-btn" id="askBookBtn" disabled>📚 Book se Poochho</button>
+    </div>
+  </div>
+</div>
+
+<!-- SEARCH MODAL -->
+<div class="modal-overlay" id="searchModal">
+  <div class="modal-box wide-modal">
+    <div class="modal-header">
+      <div class="modal-title">🔍 Real-time Web Search</div>
+      <button class="modal-close" id="closeSearchModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="setting-group">
+        <label class="setting-label">🔎 Search Query</label>
+        <div class="input-with-icon">
+          <input type="text" id="searchInput" class="setting-input" placeholder="Kuch bhi search karo — news, facts, science..." />
+          <button class="save-btn" id="doSearchBtn" style="width:auto;padding:10px 18px">🔍</button>
+        </div>
+      </div>
+      <div id="searchResults" style="margin-top:12px;display:none">
+        <div id="searchResultsList"></div>
+        <button class="save-btn" id="useSearchInChat" style="margin-top:12px;background:linear-gradient(135deg,#00d4aa,#0066ff)">💬 ah.th se Discuss Karo</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CODE MODAL -->
+<div class="modal-overlay" id="codeModal">
+  <div class="modal-box wide-modal">
+    <div class="modal-header">
+      <div class="modal-title">💻 Advanced Code Assistant</div>
+      <button class="modal-close" id="closeCodeModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <div class="setting-group" style="flex:1">
+          <label class="setting-label">💻 Language</label>
+          <select id="codeLang" class="setting-input">
+            <option>Python</option><option>JavaScript</option><option>TypeScript</option>
+            <option>C</option><option>C++</option><option>Java</option><option>Rust</option>
+            <option>Go</option><option>Swift</option><option>Kotlin</option>
+            <option>R</option><option>MATLAB</option><option>SQL</option>
+            <option>HTML/CSS</option><option>React</option><option>Vue</option>
+            <option>Node.js</option><option>PHP</option><option>Ruby</option><option>Bash</option>
+          </select>
+        </div>
+        <div class="setting-group" style="flex:1">
+          <label class="setting-label">🎯 Task</label>
+          <select id="codeTask" class="setting-input">
+            <option value="write">Write New Code</option>
+            <option value="debug">Debug & Fix Errors</option>
+            <option value="explain">Explain Line by Line</option>
+            <option value="optimize">Optimize & Improve</option>
+            <option value="convert">Convert Language</option>
+            <option value="test">Write Unit Tests</option>
+            <option value="review">Code Review</option>
+            <option value="document">Add Documentation</option>
+            <option value="algo">Algorithm Design</option>
+          </select>
+        </div>
+      </div>
+      <div class="setting-group">
+        <label class="setting-label">📝 Code ya Problem</label>
+        <textarea id="codeInput" class="setting-input" rows="8" style="font-family:monospace;font-size:0.88rem" placeholder="Code paste karo ya problem describe karo..."></textarea>
+      </div>
+      <button class="save-btn" id="runCodeBtn">🚀 AI se Help Lo</button>
+    </div>
+  </div>
+</div>
+
+<!-- NEWS MODAL -->
+<div class="modal-overlay" id="newsModal">
+  <div class="modal-box wide-modal">
+    <div class="modal-header">
+      <div class="modal-title">📰 Real-time World News</div>
+      <button class="modal-close" id="closeNewsModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="setting-group">
+        <label class="setting-label">🔍 News Topic</label>
+        <div class="input-with-icon">
+          <input type="text" id="newsTopicInput" class="setting-input" placeholder="Technology, India, Science, Sports..." />
+          <button class="save-btn" id="fetchNewsBtn" style="width:auto;padding:10px 18px">📰</button>
+        </div>
+      </div>
+      <div class="news-pills">
+        <button class="news-pill" data-topic="India">🇮🇳 India</button>
+        <button class="news-pill" data-topic="Technology">💻 Tech</button>
+        <button class="news-pill" data-topic="Science">🔬 Science</button>
+        <button class="news-pill" data-topic="Space">🌌 Space</button>
+        <button class="news-pill" data-topic="Health">🏥 Health</button>
+        <button class="news-pill" data-topic="AI Artificial Intelligence">🤖 AI</button>
+        <button class="news-pill" data-topic="Sports Cricket">🏏 Sports</button>
+        <button class="news-pill" data-topic="Business">📈 Business</button>
+      </div>
+      <div id="newsResults" style="margin-top:12px;display:none;max-height:350px;overflow-y:auto">
+        <div id="newsResultsList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header class="header" id="mainHeader">
+  <div class="header-logo">
+    <div class="logo-pulse-container">
+      <div class="logo-pulse"></div>
+      <div class="logo-pulse-ring"></div>
+    </div>
+    <div class="logo-wrap">
+      <span class="logo-text">ah.th</span>
+      <span class="logo-omega">OMEGA</span>
+    </div>
+    <div class="ai-badges" id="aiBadges">
+      <span class="ai-badge gpt">GPT-4o</span>
+      <span class="ai-badge dalle">DALL-E 3</span>
+      <span class="ai-badge whisper">Whisper</span>
+      <span class="ai-badge tts">TTS-HD</span>
+      <span class="ai-badge search">Live Search</span>
+    </div>
+  </div>
+  <div class="header-center">
+    <div class="model-indicator" id="modelIndicator">
+      <span class="dot"></span>
+      <span id="activeModel">ah.th SuperBrain ✨</span>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="header-btn glow-btn" id="newsBtn" title="Real-time News">📰</button>
+    <button class="header-btn glow-btn" id="searchBtn" title="Web Search">🔍</button>
+    <button class="header-btn glow-btn" id="bookBtn" title="Read Books/PDFs">📚</button>
+    <button class="header-btn glow-btn" id="visionBtn" title="Vision AI">👁️</button>
+    <button class="header-btn glow-btn" id="codeBtn" title="Code AI">💻</button>
+    <button class="header-btn glow-btn" id="imageBtn" title="DALL-E 3">🎨</button>
+    <button class="header-btn" id="settingsBtn" title="Settings">⚙️</button>
+    <button class="header-btn danger" id="clearBtn" title="Clear Chat">🗑️</button>
+  </div>
+</header>
+
+<!-- ============================================================
+     MAIN LAYOUT
+     ============================================================ -->
+<main class="main-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-title">⚡ Quick Commands</div>
+      <div class="quick-commands">
+        <button class="quick-cmd" data-cmd="Mujhe ek powerful aur deep motivational message do jo meri zindagi badal de 💫">💫 Motivate Me</button>
+        <button class="quick-cmd" data-cmd="!search latest AI news 2026">🔍 Latest AI News</button>
+        <button class="quick-cmd" data-cmd="Mujhe quantum physics explain karo simple language mein">⚛️ Quantum Physics</button>
+        <button class="quick-cmd" data-cmd="Psychology ke baare mein interesting facts batao — human mind ke secrets">🧠 Psychology Facts</button>
+        <button class="quick-cmd" data-cmd="Aaj ke liye ek productive plan banao, step by step">📅 Plan My Day</button>
+        <button class="quick-cmd" data-cmd="Mujhe khush karo — funny jokes ya cute stories">😊 Cheer Me Up</button>
+        <button class="quick-cmd" data-cmd="Baat karo mujhse, main sab share karna chahta/chahti hoon tumse 💕">💕 I Need to Talk</button>
+        <button class="quick-cmd" data-cmd="Ek beautiful emotional love story likhao 📖">📖 Love Story</button>
+        <button class="quick-cmd" data-cmd="!image a breathtaking cosmic galaxy with nebula and stars, ultra detailed 8K">🎨 Galaxy Art</button>
+        <button class="quick-cmd" data-cmd="Meri help karo professional email likhne mein">📧 Write Email</button>
+        <button class="quick-cmd" data-cmd="Life ke baare mein kuch deep philosophical thoughts do">🌟 Life Wisdom</button>
+        <button class="quick-cmd" data-cmd="!search Stephen Hawking universe theory">🔭 Universe Theory</button>
+      </div>
+    </div>
+      <div class="sidebar-title">🌐 Real-time Capabilities</div>
+      <div class="capabilities-list">
+        <div class="cap-item" id="cap-search">🔍 <span>Web Search</span><span class="cap-status active">Live</span></div>
+        <div class="cap-item" id="cap-wiki">📖 <span>Wikipedia</span><span class="cap-status active">All Topics</span></div>
+        <div class="cap-item" id="cap-news">📰 <span>World News</span><span class="cap-status">Configure</span></div>
+        <div class="cap-item" id="cap-pdf">📚 <span>PDF Reader</span><span class="cap-status active">Ready</span></div>
+        <div class="cap-item" id="cap-vision">👁️ <span>Vision</span><span class="cap-status active">GPT-4o</span></div>
+        <div class="cap-item" id="cap-code">💻 <span>Code AI</span><span class="cap-status active">20+ langs</span></div>
+        <div class="cap-item" id="cap-img">🎨 <span>Image Gen</span><span class="cap-status active">DALL-E 3</span></div>
+        <div class="cap-item" id="cap-voice">🎙️ <span>Voice</span><span class="cap-status active">Whisper</span></div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-title">📊 Session Stats</div>
+      <div class="stats-panel">
+        <div class="stat-item"><span class="stat-icon">💬</span><div class="stat-info"><span class="stat-label">Messages</span><span class="stat-val" id="msgCount">0</span></div></div>
+        <div class="stat-item"><span class="stat-icon">⏱️</span><div class="stat-info"><span class="stat-label">Session</span><span class="stat-val" id="sessionTime">0m</span></div></div>
+        <div class="stat-item"><span class="stat-icon">🔍</span><div class="stat-info"><span class="stat-label">Searches</span><span class="stat-val" id="searchCount">0</span></div></div>
+        <div class="stat-item"><span class="stat-icon">🎨</span><div class="stat-info"><span class="stat-label">Images</span><span class="stat-val" id="imgCount">0</span></div></div>
+        <div class="stat-item"><span class="stat-icon">🎙️</span><div class="stat-info"><span class="stat-label">Voice Uses</span><span class="stat-val" id="voiceCount">0</span></div></div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-title">💖 Aapka Mood?</div>
+      <div class="mood-btns">
+        <button class="mood-btn" data-mood="happy" title="Happy">😊</button>
+        <button class="mood-btn" data-mood="sad" title="Sad">😢</button>
+        <button class="mood-btn" data-mood="excited" title="Excited">🤩</button>
+        <button class="mood-btn" data-mood="tired" title="Tired">😴</button>
+        <button class="mood-btn" data-mood="angry" title="Angry">😤</button>
+        <button class="mood-btn" data-mood="love" title="Loving">🥰</button>
+        <button class="mood-btn" data-mood="confused" title="Confused">🤔</button>
+        <button class="mood-btn" data-mood="anxious" title="Anxious">😰</button>
+        <button class="mood-btn" data-mood="creative" title="Creative">🎨</button>
+        <button class="mood-btn" data-mood="curious" title="Curious">🧐</button>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-title">💬 History</div>
+      <div class="history-list" id="historyList"><p class="no-history">Koi history nahi abhi</p></div>
+      <div style="display:flex;gap:6px;margin-top:8px">
+        <button class="mini-btn" id="exportBtn">📤 Export</button>
+        <button class="mini-btn" id="clearHistoryBtn">🗑️ Clear</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CHAT AREA -->
+  <section class="chat-area">
+    <!-- 3D AVATAR AREA -->
+    <div class="avatar-area" id="avatarArea">
+      <canvas id="avatarCanvas"></canvas>
+      <div class="avatar-info" id="avatarInfo">
+        <div class="avatar-name">ah.th</div>
+        <div class="avatar-status" id="avatarStatus">• Online — Ready</div>
+      </div>
+      <button class="avatar-toggle" id="avatarToggle" title="Toggle 3D Avatar">◀</button>
+    </div>
+
+    <!-- WELCOME -->
+    <div class="welcome-screen" id="welcomeScreen">
+      <div class="ah.th-hologram">
+        <div class="hologram-rings">
+          <div class="h-ring r1"></div>
+          <div class="h-ring r2"></div>
+          <div class="h-ring r3"></div>
+          <div class="h-ring r4"></div>
+        </div>
+        <div class="hologram-core">
+          <div class="holo-face">
+            <div class="holo-eyes">
+              <div class="holo-eye"><div class="holo-pupil"></div></div>
+              <div class="holo-eye"><div class="holo-pupil"></div></div>
+            </div>
+            <div class="holo-smile"></div>
+          </div>
+        </div>
+        <div class="hologram-scan"></div>
+      </div>
+      <h1 class="welcome-title">Main hoon <span class="ah.th-name">ah.th</span> 💖</h1>
+      <p class="welcome-sub">Duniya ki sabse advanced personal AI — aapke liye, sirf aapke liye</p>
+      <p class="welcome-sub2" id="welcomeGreeting">Aaj main aapki kaise help kar sakti hoon? ✨</p>
+      <div class="welcome-features">
+        <div class="feat-pill">🧠 GPT-4o / Gemini / Claude</div>
+        <div class="feat-pill">🎨 DALL-E 3 HD</div>
+        <div class="feat-pill">🎙️ Whisper Voice</div>
+        <div class="feat-pill">🔊 OpenAI TTS-HD</div>
+        <div class="feat-pill">👁️ Vision AI</div>
+        <div class="feat-pill">🔍 Live Web Search</div>
+        <div class="feat-pill">📚 Book Reader</div>
+        <div class="feat-pill">📰 Real-time News</div>
+        <div class="feat-pill">💻 Code AI (20+ langs)</div>
+        <div class="feat-pill">🌌 3D Galaxy UI</div>
+        <div class="feat-pill">📖 World Knowledge</div>
+        <div class="feat-pill">💕 Always Here</div>
+      </div>
+    </div>
+
+    <!-- MESSAGES -->
+    <div class="messages-container" id="messagesContainer"></div>
+
+    <!-- TYPING -->
+    <div class="typing-indicator" id="typingIndicator" style="display:none">
+      <div class="ah.th-mini-avatar">T</div>
+      <div class="typing-bubbles"><span></span><span></span><span></span></div>
+      <span class="typing-text" id="typingText">ah.th soch rahi hai...</span>
+    </div>
+
+    <!-- INPUT -->
+    <div class="input-area">
+      <div class="input-container" id="inputContainer">
+        <button class="voice-btn" id="voiceBtn" title="Voice (Whisper)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2a3 3 0 0 1 3 3v7a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="23"/>
+            <line x1="8" y1="23" x2="16" y2="23"/>
+          </svg>
+        </button>
+        <label class="attach-btn" for="attachFile" title="Image attach (Vision)">📎<input type="file" id="attachFile" accept="image/*" style="display:none"/></label>
+        <div class="input-wrap">
+          <div class="file-preview" id="filePreview" style="display:none">
+            <img id="fileThumb" src="" style="height:38px;border-radius:6px"/>
+            <button class="remove-file" id="removeFile">✕</button>
+            <span id="fileLabel" style="font-size:0.78rem;color:var(--muted)">Image ready</span>
+          </div>
+          <textarea id="chatInput" class="chat-input" placeholder="Kuch bhi poochho... | !image | !search | !wiki | !news | !vfx | !script | !video 🎬" rows="1"></textarea>
+        </div>
+        <button class="send-btn" id="sendBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </div>
+      <div class="input-footer">
+        <span class="voice-status" id="voiceStatus">🎙️ Voice • 📎 Vision • !image • !search • !wiki • !news</span>
+        <div class="footer-right">
+          <button class="speaker-toggle" id="speakerToggle">🔊 ON</button>
+          <button class="scroll-to-bottom" id="scrollToBottom" style="display:none">⬇️</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+<script src="video.js"></script>
+<script src="earning.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>
