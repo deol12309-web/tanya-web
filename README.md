@@ -1,6 +1,6 @@
-# 🚀 TANYA OMEGA — AI Platform & Studio
+# 🚀 AH.TH OMEGA — AI Platform & Studio
 
-Welcome to **TANYA OMEGA**, an all-in-one AI platform supporting AI Chat, News aggregation, Earning modules, and AI Video generation.
+Welcome to **AH.TH OMEGA**, an all-in-one AI platform supporting AI Chat, News aggregation, Earning modules, and AI Video generation.
 
 This project is configured for **Team Collaboration**. Follow the guide below to set up your environment and contribute.
 
@@ -9,7 +9,7 @@ This project is configured for **Team Collaboration**. Follow the guide below to
 ## 📁 Project Structure
 
 ```
-tanya/
+ahth/
 ├── index.html          # Main Web Interface
 ├── style.css           # Custom UI Styling
 ├── app.js              # Core Application Logic

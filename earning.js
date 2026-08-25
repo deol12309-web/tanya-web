@@ -1,4 +1,4 @@
-﻿// ============================================================
+// ============================================================
 // ah.th REAL MONEY & SELF-EVOLUTION ENGINE — earning.js
 // Features: Real Money Zero-Investment Hub + Companion Self-Evolution
 // ============================================================
@@ -8,11 +8,11 @@
 
   // ---- State ----
   const state = {
-    bondLevel: parseInt(localStorage.getItem('tanya_bond_level')) || 1,
-    conversationsCount: parseInt(localStorage.getItem('tanya_conv_count')) || 0,
-    memories: JSON.parse(localStorage.getItem('tanya_memories') || '[]'),
-    companionActive: localStorage.getItem('tanya_companion_mode') === 'true',
-    userGoals: localStorage.getItem('tanya_user_goals') || ''
+    bondLevel: parseInt(localStorage.getItem('ahth_bond_level')) || 1,
+    conversationsCount: parseInt(localStorage.getItem('ahth_conv_count')) || 0,
+    memories: JSON.parse(localStorage.getItem('ahth_memories') || '[]'),
+    companionActive: localStorage.getItem('ahth_companion_mode') === 'true',
+    userGoals: localStorage.getItem('ahth_user_goals') || ''
   };
 
   function initEarningSystem() {
@@ -241,7 +241,7 @@
 
     document.getElementById('toggleCompanionBtn')?.addEventListener('click', () => {
       state.companionActive = !state.companionActive;
-      localStorage.setItem('tanya_companion_mode', state.companionActive);
+      localStorage.setItem('ahth_companion_mode', state.companionActive);
       const btn = document.getElementById('toggleCompanionBtn');
       if (btn) btn.textContent = state.companionActive ? '✅ Active' : '🌸 Enable';
       if (window.showToast) window.showToast(state.companionActive ? '🌸 Companion Mode Active! ah.th aapke sath hai 💕' : 'Companion Mode Off');
@@ -250,9 +250,9 @@
     document.getElementById('saveGrowthBtn')?.addEventListener('click', () => {
       const val = document.getElementById('userGoalsInput').value.trim();
       state.userGoals = val;
-      localStorage.setItem('tanya_user_goals', val);
+      localStorage.setItem('ahth_user_goals', val);
       state.memories.push({ timestamp: new Date().toISOString(), goal: val });
-      localStorage.setItem('tanya_memories', JSON.stringify(state.memories));
+      localStorage.setItem('ahth_memories', JSON.stringify(state.memories));
       updateBondUI();
       document.getElementById('companionModal').classList.remove('active');
       if (window.showToast) window.showToast('✅ ah.th ne aapke goals yaad rakh liye hain! 💖');

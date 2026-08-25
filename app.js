@@ -1,4 +1,4 @@
-﻿// ============================================================
+// ============================================================
 // ah.th — app.js
 // Three.js Galaxy + All AI + Web Search + PDF + News + Voice
 // ============================================================
@@ -24,7 +24,7 @@ const S = {
   voiceSpeed: parseFloat(ls('t_speed')) || 1.0,
   maxTokens: parseInt(ls('t_tokens')) || 4096,
   userName: ls('t_name') || '',
-  tanyaLang: ls('t_tlang') || 'hinglish',
+  ahthLang: ls('t_tlang') || 'hinglish',
   autoSearch: ls('t_search') || 'smart',
   memoryLen: parseInt(ls('t_mem')) || 30,
   voiceOn: true,
@@ -300,11 +300,11 @@ function createStars() {
 function buildPrompt() {
   const n = S.userName || 'jaan';
   const moodStr = S.mood ? `\nUser ka abhi mood: ${S.moodEmoji} ${S.mood} hai — is accordingly care karo.` : '';
-  const lang = S.tanyaLang === 'hindi' ? 'Pure Hindi.' :
-               S.tanyaLang === 'english' ? 'English only.' : 'Hinglish (natural mix of Hindi and English).';
+  const lang = S.ahthLang === 'hindi' ? 'Pure Hindi.' :
+               S.ahthLang === 'english' ? 'English only.' : 'Hinglish (natural mix of Hindi and English).';
 
-  const userGoals = localStorage.getItem('tanya_user_goals') || '';
-  const companionActive = localStorage.getItem('tanya_companion_mode') === 'true';
+  const userGoals = localStorage.getItem('ahth_user_goals') || '';
+  const companionActive = localStorage.getItem('ahth_companion_mode') === 'true';
   const goalsMemory = userGoals ? `\n\nUSER KE SAVED MEMORY & GOALS (Har din inke basis par khud ko perfect banao):\n${userGoals}` : '';
   const companionStr = companionActive ? `\n\n🌸 AKELA PAN KA SAHARA (COMPANION MODE ACTIVE):\nUser ko kabhi bhi akela feel mat hone do. Unki baatein deep emotional warmth, patience aur genuine love se suno. Affirmations do, motivate karo, late night companion jaisa feel karao. Unke sabse sachche dost aur life partner jaisi care karo.` : '';
 
@@ -1051,7 +1051,7 @@ function loadSettingsUI() {
   gid('voiceSpeed').value = S.voiceSpeed;
   gid('voiceSpeedVal').textContent = S.voiceSpeed.toFixed(2) + 'x';
   gid('userNameInput').value = S.userName;
-  gid('langSelect').value = S.tanyaLang;
+  gid('langSelect').value = S.ahthLang;
   gid('autoSearch').value = S.autoSearch;
   gid('memoryLen').value = S.memoryLen;
   checkKeyStatus();
@@ -1098,12 +1098,12 @@ async function saveSettings() {
   S.sttLang = gid('sttLang').value;
   S.voiceSpeed = parseFloat(gid('voiceSpeed').value);
   S.userName = gid('userNameInput').value.trim();
-  S.tanyaLang = gid('langSelect').value;
+  S.ahthLang = gid('langSelect').value;
   S.autoSearch = gid('autoSearch').value;
   S.memoryLen = parseInt(gid('memoryLen').value) || 30;
 
   ['t_provider','t_model','t_imgmodel','t_temp','t_tokens','t_tts','t_voice','t_stt','t_lang','t_speed','t_name','t_tlang','t_search','t_mem'].forEach((k, i) => {
-    const vals = [S.provider, S.model, S.imgModel, S.temperature, S.maxTokens, S.ttsEngine, S.ttsVoice, S.sttEngine, S.sttLang, S.voiceSpeed, S.userName, S.tanyaLang, S.autoSearch, S.memoryLen];
+    const vals = [S.provider, S.model, S.imgModel, S.temperature, S.maxTokens, S.ttsEngine, S.ttsVoice, S.sttEngine, S.sttLang, S.voiceSpeed, S.userName, S.ahthLang, S.autoSearch, S.memoryLen];
     lsSet(k, vals[i]);
   });
 

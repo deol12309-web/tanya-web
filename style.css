@@ -1,4 +1,4 @@
-﻿/* ============================================================
+/* ============================================================
    ah.th SUPREME — Premium CSS
    WebGL-class animations, glassmorphism, premium design
    ============================================================ */
@@ -378,8 +378,8 @@ body {
   to { opacity: 1; transform: translateY(0); }
 }
 
-.ah.th-avatar-wrap { margin-bottom: 28px; }
-.ah.th-avatar { position: relative; width: 130px; height: 130px; margin: 0 auto; }
+.ahth-avatar-wrap { margin-bottom: 28px; }
+.ahth-avatar { position: relative; width: 130px; height: 130px; margin: 0 auto; }
 .avatar-ring {
   position: absolute; border-radius: 50%;
   border: 2px solid transparent;
@@ -412,7 +412,7 @@ body {
 .avatar-smile { width: 22px; height: 11px; border: 2px solid white; border-top: none; border-radius: 0 0 11px 11px; }
 
 .welcome-title { font-size: clamp(1.5rem, 3.5vw, 2.2rem); font-weight: 900; margin-bottom: 10px; }
-.ah.th-name {
+.ahth-name {
   background: linear-gradient(135deg, var(--p), var(--p2), var(--gold));
   -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
   font-family: 'Playfair Display', serif; font-style: italic;
@@ -523,7 +523,7 @@ body {
   display: flex; align-items: center; gap: 10px;
   padding: 10px 24px; animation: msgIn 0.3s ease;
 }
-.ah.th-mini-avatar {
+.ahth-mini-avatar {
   width: 30px; height: 30px; border-radius: 50%;
   background: linear-gradient(135deg, var(--p), var(--p2));
   display: flex; align-items: center; justify-content: center;

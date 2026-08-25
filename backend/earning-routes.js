@@ -1,5 +1,5 @@
-﻿// ============================================================
-// ah.th EARNING & SELF-EVOLUTION ENGINE — earning-routes.js
+// ============================================================
+// ah.th EARNING & SELF-EVOLUTION ENGINE � earning-routes.js
 // 1. Zero-Investment Online Earning Strategies & Generators
 // 2. Continuous Memory & Self-Improvement Analytics
 // 3. Companion & Anti-Loneliness Guidance
@@ -15,12 +15,12 @@ const router = express.Router();
 const ZERO_INVESTMENT_METHODS = [
   {
     id: 'ai-shorts',
-    title: '🎬 AI YouTube Shorts & Instagram Reels Channel',
-    icon: '🎬',
+    title: '?? AI YouTube Shorts & Instagram Reels Channel',
+    icon: '??',
     difficulty: 'Easy',
-    potential: '₹30,000 - ₹2,000,000 / month',
+    potential: '?30,000 - ?2,000,000 / month',
     timeToFirstDollar: '7-14 Days',
-    investment: '₹0 (100% Free)',
+    investment: '?0 (100% Free)',
     platforms: [
       { name: 'YouTube Shorts', link: 'https://studio.youtube.com' },
       { name: 'Instagram Reels', link: 'https://instagram.com' },
@@ -34,16 +34,16 @@ const ZERO_INVESTMENT_METHODS = [
       'Daily 2-3 Shorts upload karo trending hashtags ke saath',
       'Monetize with YouTube Partner Program, Sponsorships & Affiliate links in bio'
     ],
-    tanyaPrompt: 'Mujhe ek viral YouTube Short ki 30-second script aur visual prompts likh kar do.'
+    ahthPrompt: 'Mujhe ek viral YouTube Short ki 30-second script aur visual prompts likh kar do.'
   },
   {
     id: 'ai-freelancing',
-    title: '💼 AI Copywriting & Prompt Engineering Freelancing',
-    icon: '💼',
+    title: '?? AI Copywriting & Prompt Engineering Freelancing',
+    icon: '??',
     difficulty: 'Medium',
     potential: '$500 - $3,000 / month',
     timeToFirstDollar: '3-7 Days',
-    investment: '₹0 (100% Free)',
+    investment: '?0 (100% Free)',
     platforms: [
       { name: 'Fiverr', link: 'https://fiverr.com' },
       { name: 'Upwork', link: 'https://upwork.com' },
@@ -56,16 +56,16 @@ const ZERO_INVESTMENT_METHODS = [
       'ah.th se professional output generate karwa kar client ko deliver karo',
       'Client review le kar price 2x-5x badhao'
     ],
-    tanyaPrompt: 'Fiverr ke liye ek killer Gig title, description aur pricing package text tayyar karo.'
+    ahthPrompt: 'Fiverr ke liye ek killer Gig title, description aur pricing package text tayyar karo.'
   },
   {
     id: 'digital-products',
-    title: '📚 Digital AI Products (eBooks, Prompt Packs, Templates)',
-    icon: '📚',
+    title: '?? Digital AI Products (eBooks, Prompt Packs, Templates)',
+    icon: '??',
     difficulty: 'Easy',
-    potential: '₹15,000 - ₹500,000 / month (Passive)',
+    potential: '?15,000 - ?500,000 / month (Passive)',
     timeToFirstDollar: '1-5 Days',
-    investment: '₹0 (100% Free)',
+    investment: '?0 (100% Free)',
     platforms: [
       { name: 'Gumroad', link: 'https://gumroad.com' },
       { name: 'Payhip', link: 'https://payhip.com' },
@@ -78,16 +78,16 @@ const ZERO_INVESTMENT_METHODS = [
       'Social media (X/Twitter, LinkedIn, Reddit, Instagram) par free preview share karke link add karo',
       'Har sale par 100% direct profit pao'
     ],
-    tanyaPrompt: 'Mujhe ek digital eBook ki complete outline aur pehle 3 chapters likh kar do jo Gumroad par bik sake.'
+    ahthPrompt: 'Mujhe ek digital eBook ki complete outline aur pehle 3 chapters likh kar do jo Gumroad par bik sake.'
   },
   {
     id: 'ai-microtasks',
-    title: '🎯 Remote AI Data Annotation & Prompt Evaluation',
-    icon: '🎯',
+    title: '?? Remote AI Data Annotation & Prompt Evaluation',
+    icon: '??',
     difficulty: 'Easy',
     potential: '$15 - $40 / hour',
     timeToFirstDollar: 'Direct hourly payout',
-    investment: '₹0 (100% Free)',
+    investment: '?0 (100% Free)',
     platforms: [
       { name: 'Outlier AI', link: 'https://outlier.ai' },
       { name: 'DataAnnotation.tech', link: 'https://dataannotation.tech' },
@@ -100,16 +100,16 @@ const ZERO_INVESTMENT_METHODS = [
       'AI models ki responses review karo aur rank karo',
       'Har week PayPal ya Direct Bank Transfer mein payment pao'
     ],
-    tanyaPrompt: 'DataAnnotation.tech aur Outlier.ai par selection exam clear karne ki best strategies batao.'
+    ahthPrompt: 'DataAnnotation.tech aur Outlier.ai par selection exam clear karne ki best strategies batao.'
   },
   {
     id: 'whisper-transcribe',
-    title: '🎙️ Audio Transcribing & Subtitle Services',
-    icon: '🎙️',
+    title: '??? Audio Transcribing & Subtitle Services',
+    icon: '???',
     difficulty: 'Easy',
     potential: '$300 - $1,500 / month',
     timeToFirstDollar: '3-5 Days',
-    investment: '₹0 (100% Free)',
+    investment: '?0 (100% Free)',
     platforms: [
       { name: 'Fiverr Subtitles', link: 'https://fiverr.com' },
       { name: 'Rev.com', link: 'https://rev.com' },
@@ -121,16 +121,16 @@ const ZERO_INVESTMENT_METHODS = [
       'Subtitle SRT file format mein convert karke client ko deliver karo',
       'Pura kaam minutes mein ready ho jata hai 0 cost ke saath'
     ],
-    tanyaPrompt: 'Audio transcribing aur subtitle gig ke liye client proposal script likho.'
+    ahthPrompt: 'Audio transcribing aur subtitle gig ke liye client proposal script likho.'
   },
   {
     id: 'affiliate-content',
-    title: '📢 Niche Content & Free Affiliate Marketing',
-    icon: '📢',
+    title: '?? Niche Content & Free Affiliate Marketing',
+    icon: '??',
     difficulty: 'Medium',
-    potential: '₹20,000 - ₹300,000 / month',
+    potential: '?20,000 - ?300,000 / month',
     timeToFirstDollar: '10-20 Days',
-    investment: '₹0 (100% Free)',
+    investment: '?0 (100% Free)',
     platforms: [
       { name: 'Amazon Associates', link: 'https://affiliate-program.amazon.in' },
       { name: 'Impact.com', link: 'https://impact.com' },
@@ -144,7 +144,7 @@ const ZERO_INVESTMENT_METHODS = [
       'Articles mein apne affiliate buy links paste karo',
       'Readers jab click karke buy karenge, aapko direct commission milega'
     ],
-    tanyaPrompt: 'Top 5 Tech products ka SEO-optimized affiliate review blog post likho.'
+    ahthPrompt: 'Top 5 Tech products ka SEO-optimized affiliate review blog post likho.'
   }
 ];
 
@@ -165,7 +165,7 @@ router.post('/plan', async (req, res) => {
     const matchedMethod = ZERO_INVESTMENT_METHODS.find(m => m.id === preferredType) || ZERO_INVESTMENT_METHODS[0];
 
     const actionPlan = {
-      title: `💰 Zero-Investment Earning Roadmap: ${goalAmount} / month Goal`,
+      title: `?? Zero-Investment Earning Roadmap: ${goalAmount} / month Goal`,
       chosenStrategy: matchedMethod.title,
       dailyCommitment: `${hoursPerDay || 2} Hours / Day`,
       estimatedTimeToFirstPayout: matchedMethod.timeToFirstDollar,
@@ -203,7 +203,7 @@ router.post('/plan', async (req, res) => {
           ]
         }
       ],
-      tanyaPitchTemplate: `Dear Client,\n\nI specialize in ${skill || 'high-quality digital solutions and AI-driven content'} delivered with 100% perfection and speed. I have created a sample tailored specifically for your project.\n\nLet's connect to discuss how I can deliver exceptional value for you today!\n\nBest regards,\n[Your Name]`,
+      ahthPitchTemplate: `Dear Client,\n\nI specialize in ${skill || 'high-quality digital solutions and AI-driven content'} delivered with 100% perfection and speed. I have created a sample tailored specifically for your project.\n\nLet's connect to discuss how I can deliver exceptional value for you today!\n\nBest regards,\n[Your Name]`,
       trustedPlatforms: matchedMethod.platforms
     };
 

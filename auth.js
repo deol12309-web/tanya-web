@@ -1,4 +1,4 @@
-﻿// ============================================================
+// ============================================================
 // ah.th MASTER VIP AUTHENTICATION — auth.js
 // Exclusive Master Email: deol12309@gmail.com
 // 100% Lifetime Free Unlimited Access License
@@ -9,10 +9,10 @@
 
   function initVIPAuth() {
     // Set default master owner email in storage
-    let storedEmail = localStorage.getItem('tanya_owner_email');
+    let storedEmail = localStorage.getItem('ahth_owner_email');
     if (!storedEmail) {
       storedEmail = MASTER_EMAIL;
-      localStorage.setItem('tanya_owner_email', MASTER_EMAIL);
+      localStorage.setItem('ahth_owner_email', MASTER_EMAIL);
     }
 
     injectVIPBadge();
